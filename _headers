@@ -4,7 +4,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
-  Content-Security-Policy: default-src 'none'; script-src 'self' https://plausible.io https://static.cloudflareinsights.com 'unsafe-inline'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io https://*.formspree.io https://plausible.io https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action https://formspree.io; frame-ancestors 'none'; upgrade-insecure-requests;
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://plausible.io https://static.cloudflareinsights.com 'unsafe-inline'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io https://*.formspree.io https://plausible.io https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action https://formspree.io; frame-ancestors 'none'; upgrade-insecure-requests;
 
 # Cache — immutable assets (images, fonts, pdf, icons)
 /*.webp
@@ -24,6 +24,13 @@
   X-Robots-Tag: index, follow
 /*.woff2
   Cache-Control: public, max-age=31536000, immutable
+
+# Cache — regenerated on every deploy, short-lived as defense-in-depth alongside purge-on-deploy
+/Thomas_Haggath-Resume-Chicago-IL.pdf
+  Cache-Control: public, max-age=3600
+  X-Robots-Tag: index, follow
+/assets/github-contributions.svg
+  Cache-Control: public, max-age=3600
 
 # Cache — versioned but not immutable
 /*.css

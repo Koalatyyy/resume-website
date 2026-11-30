@@ -170,6 +170,13 @@ section {
   font-weight: 500;
   border: 1px solid rgba(56, 189, 248, 0.2);
   white-space: nowrap;
+  max-width: 100%;
+}
+
+@media (max-width: 520px) {
+  .tag {
+    white-space: normal;
+  }
 }
 
 #navbar {
@@ -648,7 +655,7 @@ section {
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
   gap: 2rem 1.5rem;
 }
 
@@ -977,7 +984,7 @@ footer {
   }
 
   .skills-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .hero-actions {
